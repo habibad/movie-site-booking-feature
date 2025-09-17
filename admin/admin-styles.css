@@ -1,0 +1,221 @@
+/**
+ * Admin Styles for Cinema Booking Pro
+ */
+
+/* Movie Post Type Admin Styles */
+.post-type-movies .wrap h1 {
+    position: relative;
+}
+
+.post-type-movies .wrap h1 .page-title-action {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* Movie Metaboxes */
+.cb-field {
+    margin-bottom: 15px;
+}
+
+.cb-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cb-field input,
+.cb-field select,
+.cb-field textarea {
+    width: 100%;
+    max-width: 400px;
+}
+
+.cb-field textarea {
+    height: 80px;
+}
+
+.cb-field-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cb-field-half {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Showtimes Metabox */
+.cb-showtimes-list table {
+    margin-top: 10px;
+}
+
+.cb-showtimes-list .row-actions {
+    visibility: visible;
+}
+
+/* Product Showtime Tab */
+#cb_showtime_data .form-field {
+    margin-bottom: 15px;
+}
+
+#cb_showtime_data .form-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+#cb_showtime_data .form-field input,
+#cb_showtime_data .form-field select,
+#cb_showtime_data .form-field textarea {
+    width: 100%;
+    max-width: 400px;
+}
+
+#cb_showtime_data .form-field textarea {
+    height: 80px;
+}
+
+/* Seat Map Preview */
+.cb-seat-preview {
+    margin-top: 15px;
+}
+
+.cb-preview-legend {
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+}
+
+.seat-sample {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #333;
+    margin-right: 5px;
+}
+
+.seat-sample.standard {
+    background: #fff;
+    border-color: #0073aa;
+}
+
+.seat-sample.wheelchair {
+    background: #ddd;
+    border-color: #666;
+}
+
+.seat-sample.companion {
+    background: #f0f0f0;
+    border-color: #666;
+}
+
+.seat-sample.unavailable {
+    background: #fff;
+    border: 1px dashed #999;
+}
+
+.seat-sample.booked {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.cb-seat-grid-preview {
+    background: #f9f9f9;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.seat-row {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin: 5px 0;
+}
+
+.seat-preview {
+    display: inline-block;
+    width: 24px;
+    height: 20px;
+    border: 1px solid;
+    text-align: center;
+    font-size: 8px;
+    line-height: 20px;
+    border-radius: 3px;
+}
+
+.seat-preview.standard {
+    background: #fff;
+    border-color: #0073aa;
+    color: #0073aa;
+}
+
+.seat-preview.wheelchair {
+    background: #ddd;
+    border-color: #666;
+    color: #666;
+}
+
+.seat-preview.companion {
+    background: #f0f0f0;
+    border-color: #666;
+    color: #666;
+}
+
+.seat-preview.unavailable {
+    background: #fff;
+    border: 1px dashed #999;
+    color: #999;
+}
+
+.seat-preview.booked {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+/* Admin Notice Styles */
+.notice-cinema-booking {
+    position: relative;
+}
+
+.notice-cinema-booking .notice-dismiss {
+    position: absolute;
+    top: 0;
+    right: 1px;
+    border: none;
+    margin: 0;
+    padding: 9px;
+    background: none;
+    color: #72777c;
+    cursor: pointer;
+}
+
+.notice-cinema-booking .notice-dismiss:hover {
+    color: #000;
+}
+
+.notice-cinema-booking .notice-dismiss:before {
+    content: "\f153";
+    display: block;
+    font: 400 16px/20px dashicons;
+    /* speak: never; */
+}
+
+/* Admin Menu Separator */
+#adminmenu #separator-cinema {
+    border-bottom: 1px solid #ccd0d4;
+}
+
+#adminmenu #separator-cinema + .wp-menu-name {
+    padding-top: 11px;
+}
