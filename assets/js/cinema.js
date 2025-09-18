@@ -232,7 +232,7 @@
         // Create form and submit
         const $form = $('<form>', {
             method: 'POST',
-            action: cb_ajax.cart_url
+            action: cb_ajax.cart_url || (window.wc_cart_fragments_params ? window.wc_cart_fragments_params.wc_ajax_url.toString().replace('%%endpoint%%', 'add_to_cart') : '/cart/')
         });
 
         $form.append($('<input>', {
@@ -577,7 +577,7 @@
     }
 
     /**
-     * Format currency (fixed version)
+     * Format currency (simple version)
      */
     function formatCurrency(amount) {
         return '$' + parseFloat(amount).toFixed(2);

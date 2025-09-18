@@ -263,7 +263,7 @@ class CB_Shortcodes {
                 <?php if ($movies->have_posts()): ?>
                     <?php while ($movies->have_posts()): $movies->the_post(); ?>
                         <div class="cb-movie-card cb-featured-card">
-                            <?php cb_render_movie_card_content(get_the_ID()); ?>
+                            <?php $this->render_movie_card(get_the_ID()); ?>
                         </div>
                     <?php endwhile; ?>
                     <?php wp_reset_postdata(); ?>
@@ -339,7 +339,7 @@ class CB_Shortcodes {
             <?php if ($movies->have_posts()): ?>
                 <?php while ($movies->have_posts()): $movies->the_post(); ?>
                     <div class="cb-movie-card">
-                        <?php cb_render_movie_card_content(get_the_ID()); ?>
+                        <?php $this->render_movie_card(get_the_ID()); ?>
                     </div>
                 <?php endwhile; ?>
                 <?php wp_reset_postdata(); ?>
@@ -367,5 +367,78 @@ class CB_Shortcodes {
         <?php endif; ?>
         <?php
         return ob_get_clean();
+    }
+    
+    /**
+     * Render movie card
+     */
+    private function render_movie_card($movie_id) {
+        $poster = cb_get_movie_poster($movie_id, 'large');
+        $rating = get_post_meta($movie_id, '_cb_rating', true);
+        $year = get_post_meta($movie_id, '_cb_year', true);
+        $genre = get_post_meta($movie_id, '_cb_genre', true);
+        $runtime = get_post_meta($movie_id, '_cb_runtime', true);
+        $imdb_rating = get_post_meta($movie_id, '_cb_imdb_rating', true);
+        
+        ?>
+        <div class="cb-movie-poster">
+            <a href="<?php echo get_permalink($movie_id); ?>">
+                <img src="<?php echo esc_url($poster); ?>" alt="<?php echo esc_attr(get_the_title($movie_id)); ?>" loading="lazy">
+            </a>
+            <?php if ($imdb_rating): ?>
+                <div class="cb-rating-badge">
+                    <span class="cb-imdb-icon">★</span>
+                    <?php echo esc_html($imdb_rating); ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        
+        <div class="cb-movie-info">
+            <h4 class="cb-movie-title">
+                <a href="<?php echo get_permalink($movie_id); ?>">
+                    <?php echo get_the_title($movie_id); ?>
+                </a>
+            </h4>
+            
+            <div class="cb-movie-meta">
+                <?php if ($rating): ?>
+                    <span class="cb-movie-rating"><?php echo esc_html($rating); ?></span>
+                <?php endif; ?>
+                
+                <?php if ($year): ?>
+                    <span class="cb-movie-year"><?php echo esc_html($year); ?></span>
+                <?php endif; ?>
+                
+                <?php if ($runtime): ?>
+                    <span class="cb-movie-runtime"><?php echo esc_html($runtime); ?></span>
+                <?php endif; ?>
+            </div>
+            
+            <?php if ($genre): ?>
+                <div class="cb-movie-genre"><?php echo esc_html($genre); ?></div>
+            <?php endif; ?>
+            
+            <div class="cb-movie-excerpt">
+                <?php echo wp_trim_words(get_post_field('post_excerpt', $movie_id) ?: get_post_field('post_content', $movie_id), 20); ?>
+            </div>
+            
+            <div class="cb-movie-actions">
+                <a href="<?php echo get_permalink($movie_id); ?>" class="cb-btn cb-btn-primary">
+                    <?php _e('View Details', 'cinema-booking'); ?>
+                </a>
+                
+                <?php
+                $showtimes = cb_get_movie_showtimes($movie_id, 1);
+                if ($showtimes):
+                    $showtime = $showtimes[0];
+                    $seat_url = add_query_arg('showtime_id', $showtime->ID, get_permalink(get_page_by_path('seat-selection')));
+                ?>
+                    <a href="<?php echo esc_url($seat_url); ?>" class="cb-btn cb-btn-secondary">
+                        <?php _e('Book Now', 'cinema-booking'); ?>
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php
     }
 }

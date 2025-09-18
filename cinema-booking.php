@@ -62,6 +62,10 @@ final class Cinema_Booking_Pro {
      * Initialize hooks
      */
     private function init_hooks() {
+        // Register post types early - before 'init' hook
+        add_action('after_setup_theme', [$this, 'register_post_types_early'], 1);
+        
+        // Standard hooks
         add_action('init', [$this, 'init']);
         add_action('plugins_loaded', [$this, 'load_textdomain']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_scripts']);
@@ -69,6 +73,19 @@ final class Cinema_Booking_Pro {
         
         register_activation_hook(__FILE__, [$this, 'activate']);
         register_deactivation_hook(__FILE__, [$this, 'deactivate']);
+    }
+    
+    /**
+     * Register post types early to ensure they're available
+     */
+    public function register_post_types_early() {
+        // Load the CPT class file
+        require_once CB_PATH . 'includes/cpt.php';
+        
+        // Register post types immediately
+        $cpt = new CB_Custom_Post_Types();
+        $cpt->register_post_types();
+        $cpt->register_taxonomies();
     }
     
     /**
@@ -136,11 +153,11 @@ final class Cinema_Booking_Pro {
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('cb_nonce'),
             'cart_url' => wc_get_cart_url(),
-            'formatted_booking_fee' => cb_format_currency(cb_get_booking_fee()),
             'messages' => [
                 'seat_required' => __('Please select a seat first.', 'cinema-booking'),
                 'seat_unavailable' => __('This seat is no longer available.', 'cinema-booking'),
                 'booking_error' => __('An error occurred. Please try again.', 'cinema-booking'),
+                'seat_selected' => __('Seat Selected', 'cinema-booking')
             ]
         ]);
     }
@@ -236,15 +253,21 @@ final class Cinema_Booking_Pro {
     }
 }
 
-// Initialize the plugin only after WooCommerce is loaded
-add_action('woocommerce_loaded', 'cinema_booking_pro_init');
+// Debug function to check if post type is registered
+add_action('admin_notices', function() {
+    if (WP_DEBUG && current_user_can('manage_options')) {
+        if (post_type_exists('movies')) {
+            echo '<div class="notice notice-success"><p>Movies post type is registered!</p></div>';
+        } else {
+            echo '<div class="notice notice-error"><p>Movies post type failed to register!</p></div>';
+        }
+    }
+});
 
-function cinema_booking_pro_init() {
-    // Initialize the plugin
-    $GLOBALS['cinema_booking_pro'] = Cinema_Booking_Pro::instance();
+// Initialize the plugin
+function cinema_booking_pro() {
+    return Cinema_Booking_Pro::instance();
 }
 
-// If WooCommerce is already loaded, initialize immediately
-if (class_exists('WooCommerce')) {
-    cinema_booking_pro_init();
-}
+// Global access
+$GLOBALS['cinema_booking_pro'] = cinema_booking_pro();

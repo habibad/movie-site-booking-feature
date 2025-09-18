@@ -8,7 +8,25 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$movie_id = $GLOBALS['CB_MOVIE_ID'];
+// Get the movie ID from global variable or current post
+$movie_id = $GLOBALS['CB_MOVIE_ID'] ?? get_the_ID();
+
+// If we still don't have a valid movie ID, try to get it from the query
+if (!$movie_id || get_post_type($movie_id) !== 'movies') {
+    global $post;
+    if ($post && $post->post_type === 'movies') {
+        $movie_id = $post->ID;
+    } else {
+        // Fallback: try to get the current movie ID from the query
+        $movie_id = get_queried_object_id();
+        if (!$movie_id || get_post_type($movie_id) !== 'movies') {
+            echo '<div class="cb-error"><p>' . __('Movie not found.', 'cinema-booking') . '</p></div>';
+            return;
+        }
+    }
+}
+
+// Now we have a valid movie ID, set up the post data
 setup_postdata(get_post($movie_id));
 
 // Movie meta

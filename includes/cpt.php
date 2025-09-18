@@ -10,8 +10,9 @@ if (!defined('ABSPATH')) {
 class CB_Custom_Post_Types {
     
     public function __construct() {
-        add_action('init', [$this, 'register_post_types'], 20);
-        add_action('init', [$this, 'register_taxonomies'], 20);
+        // Register post types at priority 1 to ensure it runs early
+        add_action('init', [$this, 'register_post_types'], 1);
+        add_action('init', [$this, 'register_taxonomies'], 1);
         add_filter('single_template', [$this, 'movie_single_template']);
         add_action('admin_menu', [$this, 'add_admin_menu_separator']);
     }
@@ -20,11 +21,6 @@ class CB_Custom_Post_Types {
      * Register Movies post type
      */
     public function register_post_types() {
-        // Only register if it doesn't already exist
-        if (post_type_exists('movies')) {
-            return;
-        }
-        
         // Movies post type
         register_post_type('movies', [
             'label' => __('Movies', 'cinema-booking'),
@@ -62,6 +58,15 @@ class CB_Custom_Post_Types {
             'menu_position' => 5,
             'menu_icon' => 'dashicons-format-video',
             'capability_type' => 'post',
+            'capabilities' => [
+                'edit_post' => 'edit_posts',
+                'read_post' => 'read',
+                'delete_post' => 'delete_posts',
+                'edit_posts' => 'edit_posts',
+                'edit_others_posts' => 'edit_others_posts',
+                'publish_posts' => 'publish_posts',
+                'read_private_posts' => 'read_private_posts',
+            ],
             'hierarchical' => false,
             'supports' => [
                 'title',
@@ -83,7 +88,8 @@ class CB_Custom_Post_Types {
             ],
             'query_var' => true,
             'can_export' => true,
-            'delete_with_user' => false
+            'delete_with_user' => false,
+            'register_meta_box_cb' => null
         ]);
         
         // Theater Screens post type (for future expansion)
@@ -123,7 +129,8 @@ class CB_Custom_Post_Types {
             'has_archive' => false,
             'rewrite' => false,
             'query_var' => false,
-            'can_export' => true
+            'can_export' => true,
+            'register_meta_box_cb' => null
         ]);
     }
     
@@ -226,7 +233,7 @@ class CB_Custom_Post_Types {
         global $post;
         
         if ($post && $post->post_type === 'movies') {
-            $template = CB_PATH . 'templates/single-movie.php';
+            $template = CB_PATH . 'templates/movie-single.php';
             if (file_exists($template)) {
                 return $template;
             }
@@ -251,3 +258,29 @@ class CB_Custom_Post_Types {
         ];
     }
 }
+
+// Alternative direct registration (fallback)
+add_action('init', function() {
+    // Ensure movies post type is registered even if class fails
+    if (!post_type_exists('movies')) {
+        register_post_type('movies', [
+            'label' => 'Movies',
+            'labels' => [
+                'name' => 'Movies',
+                'singular_name' => 'Movie',
+                'add_new' => 'Add New Movie',
+                'add_new_item' => 'Add New Movie',
+                'edit_item' => 'Edit Movie',
+                'menu_name' => 'Movies'
+            ],
+            'public' => true,
+            'show_ui' => true,
+            'show_in_menu' => true,
+            'menu_icon' => 'dashicons-format-video',
+            'menu_position' => 5,
+            'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'custom-fields'],
+            'has_archive' => true,
+            'rewrite' => ['slug' => 'movies']
+        ]);
+    }
+}, 0);

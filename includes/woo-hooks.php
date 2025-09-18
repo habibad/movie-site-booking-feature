@@ -470,6 +470,8 @@ add_action('init', function() {
     add_rewrite_endpoint('tickets', EP_ROOT | EP_PAGES);
 });
 
-add_action('wp_loaded', function() {
+// Flush rewrite rules on plugin activation
+register_activation_hook(__FILE__, function() {
+    add_rewrite_endpoint('tickets', EP_ROOT | EP_PAGES);
     flush_rewrite_rules();
 });

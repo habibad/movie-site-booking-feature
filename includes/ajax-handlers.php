@@ -141,7 +141,6 @@ class CB_Ajax_Handlers {
         
         $base_price = (float)$product->get_price();
         $booking_fee = cb_get_booking_fee();
-        $formatted_booking_fee = cb_format_currency($booking_fee);
         
         // Define ticket types and their price modifiers
         $ticket_types = [
@@ -206,7 +205,7 @@ class CB_Ajax_Handlers {
         wp_send_json_success([
             'ticket_types' => $ticket_types,
             'booking_fee' => $booking_fee,
-            'formatted_booking_fee' => $formatted_booking_fee,
+            'formatted_booking_fee' => cb_format_currency($booking_fee),
             'screen_type' => $screen_type,
             'premium' => $premium
         ]);
